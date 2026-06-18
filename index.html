@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assingment 7</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="light">
+    <header class="app-header">
+        <div class="header-content container">
+            <h1>DOM Explorer</h1>
+            <button id="theme-toggle" aria-label="Toggle Theme" class="icon-btn">
+                <svg id="moon-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                <svg id="sun-icon" style="display:none;" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Task Manager Section -->
+        <section class="task-manager-section card-glass">
+            <h2>Task Manager</h2>
+            
+            <form id="task-form" class="task-form">
+                <div class="form-group">
+                    <label for="task-title">Task Title <span class="required">*</span></label>
+                    <input type="text" id="task-title" required placeholder="What needs to be done?">
+                </div>
+                <div class="form-group">
+                    <label for="task-desc">Task Description</label>
+                    <textarea id="task-desc" rows="3" placeholder="Add some details..."></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="task-date">Due Date</label>
+                        <input type="date" id="task-date">
+                    </div>
+                    <div class="form-group">
+                        <label for="task-priority">Priority</label>
+                        <select id="task-priority">
+                            <option value="high">High</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="low">Low</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" id="add-task-btn" class="btn primary-btn">Add Task</button>
+            </form>
+
+            <div class="task-controls">
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="active">Active</button>
+                    <button class="filter-btn" data-filter="completed">Completed</button>
+                </div>
+                <div class="sort-controls">
+                    <label for="sort-tasks">Sort By:</label>
+                    <select id="sort-tasks">
+                        <option value="default">Default</option>
+                        <option value="priority">Priority</option>
+                        <option value="dueDate">Due Date</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="task-list" class="task-list">
+              
+                <div id="empty-state" class="empty-state">
+                    <div class="empty-icon">📝</div>
+                    <p>No tasks available.</p>
+                    <p class="subtitle">Create your first task.</p>
+                </div>
+              
+            </div>
+        </section>
+
+        <!-- DOM Concepts Section -->
+        <section class="dom-concepts-section">
+            <h2>DOM Explorer Sections</h2>
+
+            <!-- Attributes vs Properties Demo -->
+            <div class="concept-card card-glass">
+                <h3>Attributes vs Properties</h3>
+                <p>Demonstrating the difference between HTML attributes and DOM object properties.</p>
+                
+                <div class="demo-area">
+                    <div id="attr-prop-element" class="demo-box default-class" data-demo="true">
+                        Inspect me! My ID and Class will change.
+                    </div>
+                    <div class="demo-controls">
+                        <button id="btn-set-attr-id" class="btn secondary-btn">Change ID via setAttribute()</button>
+                        <button id="btn-prop-id" class="btn secondary-btn">Change ID via property (.id)</button>
+                        <button id="btn-set-attr-class" class="btn secondary-btn">Change Class via setAttribute()</button>
+                        <button id="btn-prop-classlist" class="btn secondary-btn">Toggle Class via classList</button>
+                    </div>
+                    <div id="attr-prop-output" class="output-console">Output will appear here...</div>
+                </div>
+            </div>
+
+           
+            <div class="concept-card card-glass">
+                <h3>Event Propagation</h3>
+                <p>Visualizing Event Bubbling and Capturing phases.</p>
+                
+                <div class="demo-controls prop-controls">
+                    <button id="btn-mode-bubbling" class="btn primary-btn active">Bubbling Mode</button>
+                    <button id="btn-mode-capturing" class="btn secondary-btn">Capturing Mode</button>
+                    <button id="btn-clear-log" class="btn secondary-btn">Clear Log</button>
+                </div>
+
+                <div class="demo-area flex-demo">
+                    <div class="propagation-boxes">
+                        <div id="outer" class="prop-box outer">
+                            Outer
+                            <div id="middle" class="prop-box middle">
+                                Middle
+                                <button id="inner" class="btn primary-btn prop-box inner">
+                                    Click Me (Inner)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="propagation-log" class="output-console log-panel">
+                        <div class="log-placeholder">Click the button to see the event flow...</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="concept-card card-glass pipeline-card">
+                <h3>Browser Rendering Pipeline</h3>
+                <p>Click the steps to understand how the browser turns HTML/CSS into pixels on your screen.</p>
+                
+                <div class="pipeline-container">
+                    <div class="pipeline-flow">
+                        <div class="pipeline-step" data-step="html">1. HTML Parsing</div>
+                        <div class="arrow">↓</div>
+                        <div class="pipeline-step" data-step="dom">2. DOM Tree</div>
+                        <div class="arrow">↓</div>
+                        <div class="pipeline-step" data-step="css">3. CSS Parsing / CSSOM</div>
+                        <div class="arrow">↓</div>
+                        <div class="pipeline-step" data-step="render">4. Render Tree</div>
+                        <div class="arrow">↓</div>
+                        <div class="pipeline-step" data-step="layout">5. Layout (Reflow)</div>
+                        <div class="arrow">↓</div>
+                        <div class="pipeline-step" data-step="paint">6. Paint</div>
+                        <div class="arrow">↓</div>
+                        <div class="pipeline-step" data-step="composite">7. Composite</div>
+                        <div class="arrow">↓</div>
+                        <div class="pipeline-step" data-step="screen">8. Display on Screen</div>
+                    </div>
+                    <div class="pipeline-explanation" id="pipeline-panel">
+                        <h4>Select a step</h4>
+                        <p>Click on any step in the pipeline diagram to see its details.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>DOM Explorer Task Manager - A Frontend Portfolio Project</p>
+        </div>
+    </footer>
+
+    <template id="task-edit-template">
+        <form class="edit-task-form">
+            <input type="text" class="edit-title" required>
+            <textarea class="edit-desc" rows="2"></textarea>
+            <div class="edit-row">
+                <input type="date" class="edit-date">
+                <select class="edit-priority">
+                    <option value="high">High</option>
+                    <option value="medium">Medium</option>
+                    <option value="low">Low</option>
+                </select>
+                <div class="edit-actions">
+                    <button type="button" class="btn primary-btn save-edit-btn">Save</button>
+                    <button type="button" class="btn secondary-btn cancel-edit-btn">Cancel</button>
+                </div>
+            </div>
+        </form>
+    </template>
+
+    <script src="script.js"></script>
+</body>
+</html>
